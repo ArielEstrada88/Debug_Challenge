@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <!-- This <link> wasn't connecting to the proper file/stylesheet -->
+    <title>Debug challenge</title>
+  </head>
+  <body>
+    <h1 class="main-header">Welcome to the debug challenge</h1> 
+    <!--added Main.header class-->
+    <h2 class="someinputhere">
+      This is a simple page that is meant to be used to debug your JS
+      application.
+    </h2>
+
+<!-- ^^^
+ISSUE: Unclosed <h2> tag and invalid ending "</h"
+REASON: Browser breaks structure, JS DOM will fail
+-->
+    <div class="displaymycode">
+        <!-- class="display" isn't enough, finished the appropriate class name -->
+        <p class="bold">
+            There should be multiple bugs inside your html, css and javascript files.
+            There is also a missing tag for this text.
+        </p>
+    </div>
+<!-- 
+ISSUE: This text is not wrapped in(<p></p>)element
+REASON: Unwrapped text breaks semantic structure for parsers
+-->
+<input type="text" class="name" placeholder="Enter your name" />
+<div class="output"></div>   
+<br />
+    <!-- <div class="DISPLAY"> this is an issue that was already fixed above i wrapped
+        the p element with a div element -->
+        <script src="index.js"></script>
+   </body>
+</html>
+
+<!-- 
+ISSUE: <div class="DISPLAY"> is not closed
+REASON: Open tag breaks DOM, JS can't target properly
+-->
